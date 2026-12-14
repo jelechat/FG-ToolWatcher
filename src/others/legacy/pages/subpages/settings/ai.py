@@ -1,0 +1,109 @@
+from others.legacy.services import TranslatorService, UserService
+
+
+# GUI/Desktop/pages/subpages/settings/ai.py
+import logging
+import os
+import re
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QMessageBox,
+    QSizePolicy,
+    QSpacerItem,
+    QVBoxLayout,
+    QWidget,
+)
+
+from others.legacy.assets.widgets.buttons import CustomPushButton
+
+# ======= LOGGING SYSTEM ========
+LOG = logging.getLogger(__name__)
+# ===============================
+
+class AIPage(QWidget):
+
+    """
+    QSide6 widget dedicated to the AI management.
+    It displays AI information and allows AI configuration updates.
+
+    """
+
+    def __init__(self, config: UserService, translator: TranslatorService, parent=None):
+
+        """
+        Initializes the AIPage UI components and layout.
+
+        Args:
+            config (UserService): The service instance for managing user settings.
+            translator (TranslatorService): The service instance for managing translations.
+            parent (Optional[QWidget]): The parent widget.
+
+        """
+
+        super().__init__(parent)
+
+        # === INTERNAL VARIABLE(S) ===
+        self.configs = config
+        self.translator = translator
+
+        # === MAIN LAYOUT ===
+        self.main_layout = QVBoxLayout(self)
+        self.main_layout.setContentsMargins(60, 50, 60, 0)
+        self.main_layout.setSpacing(10)
+        self.main_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+
+        # --- SUBPAGE TITLE ---
+        self.title = QLabel(self.translator.get("page_settings_AI.category"))
+        self.title.setStyleSheet("font-size: 26px; font-weight: 900; color: #000; margin-bottom: 20px;")
+        self.main_layout.addWidget(self.title)
+
+        # --- CONTENT ---
+        # TODO: ajouter ici les éléments de la page ai (ex: configuration de l'API, choix du modèle, etc.)
+
+        self.save_button = CustomPushButton(
+            width=110, height=50,
+            bg_color="#4a7fa5", hover_color="#2e5f7e"
+        )
+        self.save_button.setText(self.translator.get("page_settings_save.button"))
+        self.save_button.clicked.connect(self.save_user)
+
+        self.save_button.setEnabled(False)
+
+        self.button_layout = QHBoxLayout()
+        self.button_layout.addStretch()
+        self.button_layout.addWidget(self.save_button)
+        self.button_layout.addStretch()
+
+        self.main_layout.addStretch()
+
+        self.main_layout.addLayout(self.button_layout)
+
+
+    # === PUBLIC METHODS ===
+    def save_user(self):
+
+        """
+        Validates and saves user profile data to the configuration file.
+
+        """
+
+        # === INTERNAL PARAMETER(S) ===
+        # (TODO: ajouter ici les paramètres nécessaires à la sauvegarde des données de la page de gestion des sites web)
+
+        # --- Checking changes ---
+        self.save_button.setEnabled(False)
+
+    def retranslate_ui(self):
+
+        """
+        Update the texte of every widget of the application depending the new user language input.
+
+        """
+
+        self.title.setText(self.translator.get("page_settings_AI.category"))
+
+        self.save_button.setText(self.translator.get("page_settings_save.button"))
