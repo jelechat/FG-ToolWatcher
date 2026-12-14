@@ -1,0 +1,33 @@
+{
+  "name": "fg-toolwatcher-frontend",
+  "version": "0.1.0",
+  "description": "FG-ToolWatcher desktop frontend built with SolidJS and Vite",
+  "author": "FG-ToolWatcher",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@corvu/drawer": "0.2.4",
+    "@kobalte/core": "0.13.13",
+    "@solid-primitives/i18n": "2.2.1",
+    "@solidjs/router": "1.0.0",
+    "@tanstack/solid-query": "5.91.4",
+    "solid-js": "1.9.21"
+  },
+  "devDependencies": {
+    "@solidjs/testing-library": "0.8.10",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "24.10.1",
+    "jsdom": "26.1.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.2",
+    "vite": "8.4.3",
+    "vite-plugin-solid": "2.11.14",
+    "vitest": "^5.0.5"
+  }
+}
